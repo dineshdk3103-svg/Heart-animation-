@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tanvi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#220022,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* Heart container */
+#heart{
+  position:relative;
+  width:300px;
+  height:270px;
+  animation:beat 1.3s infinite;
+}
+
+/* Beating effect */
+@keyframes beat{
+  0%{transform:scale(1)}
+  20%{transform:scale(1.1)}
+  40%{transform:scale(0.98)}
+  60%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* Heart shape */
+.heart{
+  position:absolute;
+  width:150px;
+  height:230px;
+  background:#ff2f6d;
+  left:75px;
+  top:20px;
+  border-radius:75px 75px 0 0;
+  transform:rotate(-45deg);
+  box-shadow:0 0 45px #ff5f9e;
+}
+.heart::after{
+  content:'';
+  position:absolute;
+  width:150px;
+  height:230px;
+  background:#ff2f6d;
+  left:75px;
+  top:0;
+  border-radius:75px 75px 0 0;
+  transform:rotate(90deg);
+}
+
+/* Name */
+.name{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-25%);
+  color:#fff;
+  font-size:40px;
+  font-weight:700;
+  text-shadow:0 0 30px #ffd1e8;
+  z-index:5;
+}
+
+/* Floating hearts */
+.particle{
+  position:absolute;
+  color:#ff9fc9;
+  font-size:14px;
+  animation:float 6s linear infinite;
+  opacity:0;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-180px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="heart">
+  <div class="heart"></div>
+  <div class="name">Tanvi ❤️</div>
+</div>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/09/audio_7c4b7d6b4b.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const heart=document.getElementById("heart");
+for(let i=0;i<30;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.innerText="❤";
+  p.style.left=(120+Math.random()*60)+"px";
+  p.style.top=(180+Math.random()*40)+"px";
+  p.style.animationDelay=(Math.random()*6)+"s";
+  heart.appendChild(p);
+}
+</script>
+
+</body>
+</html>
